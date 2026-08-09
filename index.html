@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oluwaseun Odeyemi — Software Engineer</title>
+  <meta name="description" content="Oluwaseun Odeyemi is a Full Stack Software Engineer with expertise in mobile, web, and backend development. Based in Lagos, Nigeria." />
+  <meta property="og:title" content="Oluwaseun Odeyemi — Software Engineer" />
+  <meta property="og:description" content="Full Stack Software Engineer — Flutter · React · Node.js · TypeScript" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #080b12;
+      --bg-card: #0e1320;
+      --bg-card-hover: #131928;
+      --border: rgba(255,255,255,0.06);
+      --border-hover: rgba(99,179,237,0.3);
+      --accent: #63b3ed;
+      --accent-2: #9f7aea;
+      --text: #e2e8f0;
+      --text-muted: #718096;
+      --text-subtle: #4a5568;
+      --gradient: linear-gradient(135deg, #63b3ed, #9f7aea);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── Background grid ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(99,179,237,0.04) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(159,122,234,0.04) 0%, transparent 50%),
+        linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 60px 60px, 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      background: rgba(8,11,18,0.8);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      transition: all 0.3s;
+    }
+
+    .nav-logo {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── Sections ── */
+    section { position: relative; z-index: 1; }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    /* ── Hero ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 80px;
+    }
+
+    .hero-inner {
+      padding: 80px 0;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.2s forwards;
+    }
+
+    .hero-tag::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    .hero-name {
+      font-size: clamp(48px, 8vw, 80px);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.35s forwards;
+    }
+
+    .hero-name span {
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-title {
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.5s forwards;
+    }
+
+    .hero-bio {
+      font-size: 16px;
+      color: var(--text-muted);
+      max-width: 580px;
+      line-height: 1.75;
+      margin-bottom: 44px;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.65s forwards;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.8s forwards;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      background: var(--gradient);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.2s;
+      letter-spacing: 0.02em;
+    }
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-2px); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border: 1px solid var(--border-hover);
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 500;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+      letter-spacing: 0.02em;
+    }
+    .btn-ghost:hover { background: rgba(99,179,237,0.08); transform: translateY(-2px); }
+
+    .hero-socials {
+      display: flex;
+      gap: 20px;
+      margin-top: 56px;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.95s forwards;
+    }
+
+    .social-link {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--text-subtle);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      transition: color 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .social-link:hover { color: var(--accent); }
+
+    /* ── Section headings ── */
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 48px;
+      color: var(--text);
+    }
+
+    /* ── Experience ── */
+    #experience { padding: 100px 0; }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .exp-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      transition: border-color 0.3s, background 0.3s, transform 0.3s;
+      cursor: default;
+    }
+    .exp-card:hover {
+      border-color: var(--border-hover);
+      background: var(--bg-card-hover);
+      transform: translateX(4px);
+    }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .exp-role {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .exp-period {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-subtle);
+      white-space: nowrap;
+      margin-top: 3px;
+      letter-spacing: 0.05em;
+    }
+
+    .exp-company {
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+
+    .exp-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .exp-bullets li {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.65;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .exp-bullets li::before {
+      content: '›';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* ── Projects ── */
+    #projects { padding: 100px 0; }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.3s, background 0.3s, transform 0.3s;
+      cursor: default;
+    }
+    .project-card:hover {
+      border-color: var(--border-hover);
+      background: var(--bg-card-hover);
+      transform: translateY(-4px);
+    }
+
+    .project-type {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 20px;
+      display: inline-flex;
+      align-self: flex-start;
+    }
+    .project-type.mobile   { color: #68d391; background: rgba(104,211,145,0.08); border: 1px solid rgba(104,211,145,0.2); }
+    .project-type.web      { color: var(--accent); background: rgba(99,179,237,0.08); border: 1px solid rgba(99,179,237,0.2); }
+    .project-type.backend  { color: var(--accent-2); background: rgba(159,122,234,0.08); border: 1px solid rgba(159,122,234,0.2); }
+    .project-type.fullstack{ color: #f6ad55; background: rgba(246,173,85,0.08); border: 1px solid rgba(246,173,85,0.2); }
+    .project-type.static   { color: #fc8181; background: rgba(252,129,129,0.08); border: 1px solid rgba(252,129,129,0.2); }
+
+    .project-name {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .project-company {
+      font-size: 12px;
+      color: var(--text-subtle);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .project-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.65;
+      flex: 1;
+    }
+
+    .project-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .project-tech {
+      font-size: 11px;
+      color: var(--text-subtle);
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 3px 8px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent);
+      text-decoration: none;
+      margin-top: auto;
+      transition: opacity 0.2s;
+    }
+    .project-link:hover { opacity: 0.7; }
+
+    /* Filter tabs */
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+    .filter-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 7px 16px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(99,179,237,0.08);
+    }
+    .project-card.hidden { display: none; }
+
+    /* ── Skills ── */
+    #skills { padding: 100px 0; }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .skill-group {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 26px;
+      transition: border-color 0.3s;
+    }
+    .skill-group:hover { border-color: var(--border-hover); }
+
+    .skill-group-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--accent-2);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-tag {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 11px;
+      letter-spacing: 0.02em;
+      transition: all 0.2s;
+    }
+    .skill-tag:hover {
+      color: var(--text);
+      border-color: rgba(99,179,237,0.3);
+      background: rgba(99,179,237,0.06);
+    }
+
+    /* ── Contact ── */
+    #contact { padding: 100px 0 120px; }
+
+    .contact-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 56px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-card::before {
+      content: '';
+      position: absolute;
+      top: -60px; left: 50%;
+      transform: translateX(-50%);
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(99,179,237,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .contact-card h2 {
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .contact-card p {
+      font-size: 16px;
+      color: var(--text-muted);
+      max-width: 440px;
+      margin: 0 auto 36px;
+      line-height: 1.7;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 40px;
+    }
+
+    .contact-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: all 0.2s;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .contact-chip:hover {
+      color: var(--text);
+      border-color: var(--border-hover);
+      background: rgba(99,179,237,0.06);
+    }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-subtle);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── Animations ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s, transform 0.6s;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .container { padding: 0 24px; }
+      .contact-card { padding: 40px 28px; }
+      footer { flex-direction: column; gap: 8px; padding: 24px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">seun.dev</div>
+    <ul class="nav-links">
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-tag">Available for opportunities</div>
+        <h1 class="hero-name">Oluwaseun<br /><span>Odeyemi</span></h1>
+        <p class="hero-title">Full Stack Software Engineer · Lagos, Nigeria</p>
+        <p class="hero-bio">
+          Building high-performance mobile and web products — from Flutter apps to scalable APIs. 
+          7+ years shipping software across fintech, banking, and enterprise.
+        </p>
+        <div class="hero-actions">
+          <a href="mailto:odeyemioluwaseun.j@gmail.com" class="btn-primary" id="contact-btn">
+            Get in touch
+          </a>
+          <a href="https://github.com/senjonnes" target="_blank" rel="noopener" class="btn-ghost" id="github-btn">
+            GitHub ↗
+          </a>
+        </div>
+        <div class="hero-socials">
+          <a href="https://github.com/senjonnes" target="_blank" rel="noopener" class="social-link" id="github-social">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            github.com/senjonnes
+          </a>
+          <a href="https://linkedin.com/in/seun-john" target="_blank" rel="noopener" class="social-link" id="linkedin-social">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            linkedin.com/in/seun-john
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container">
+      <p class="section-label fade-in">What I've shipped</p>
+      <h2 class="section-title fade-in">Projects</h2>
+      <div class="filter-tabs fade-in">
+        <button class="filter-btn active" data-filter="all" onclick="filterProjects('all',this)">All</button>
+        <button class="filter-btn" data-filter="mobile" onclick="filterProjects('mobile',this)">Mobile</button>
+        <button class="filter-btn" data-filter="web" onclick="filterProjects('web',this)">Web App</button>
+        <button class="filter-btn" data-filter="fullstack" onclick="filterProjects('fullstack',this)">Fullstack</button>
+        <button class="filter-btn" data-filter="static" onclick="filterProjects('static',this)">Static Sites</button>
+      </div>
+      <div class="projects-grid" id="projects-grid">
+
+        <div class="project-card fade-in" data-category="fullstack">
+          <span class="project-type fullstack">Fullstack</span>
+          <div class="project-name">Remita Connect</div>
+          <div class="project-company">SystemSpecs · Remita Payment Service</div>
+          <p class="project-desc">Merchant onboarding and integration platform supporting bill payments, vending, and payment gateway solutions. Handles high-volume financial transactions for businesses across Nigeria.</p>
+          <div class="project-stack">
+            <span class="project-tech">Java</span>
+            <span class="project-tech">JavaScript</span>
+            <span class="project-tech">JSP</span>
+            <span class="project-tech">REST APIs</span>
+          </div>
+        </div>
+
+        <div class="project-card fade-in" data-category="mobile">
+          <span class="project-type mobile">Mobile</span>
+          <div class="project-name">POS & Cardless Payment App</div>
+          <div class="project-company">Clever Digital Limited</div>
+          <p class="project-desc">Cross-platform business mobile application integrating third-party SDKs for cardless and point-of-sale transactions, enhancing financial capabilities for merchants.</p>
+          <div class="project-stack">
+            <span class="project-tech">Flutter</span>
+            <span class="project-tech">Dart</span>
+            <span class="project-tech">3rd-party SDKs</span>
+          </div>
+        </div>
+
+        <div class="project-card fade-in" data-category="web">
+          <span class="project-type web">Web App</span>
+          <div class="project-name">Capitol & Aggregator Dashboards</div>
+          <div class="project-company">Clever Digital Limited</div>
+          <p class="project-desc">Real-time analytics dashboards enabling efficient merchant onboarding, insights, and seamless user management for a digital financial aggregator platform.</p>
+          <div class="project-stack">
+            <span class="project-tech">React</span>
+            <span class="project-tech">TypeScript</span>
+            <span class="project-tech">REST APIs</span>
+          </div>
+        </div>
+
+        <div class="project-card fade-in" data-category="web">
+          <span class="project-type web">Web App</span>
+          <div class="project-name">Transcript Processing System</div>
+          <div class="project-company">Seamfix Limited</div>
+          <p class="project-desc">End-to-end academic certificate processing platform enabling seamless workflows across institutions. Led design, architecture, and a team of four engineers.</p>
+          <div class="project-stack">
+            <span class="project-tech">Node.js</span>
+            <span class="project-tech">NestJS</span>
+            <span class="project-tech">PostgreSQL</span>
+            <span class="project-tech">TypeScript</span>
+          </div>
+        </div>
+
+        <div class="project-card fade-in" data-category="fullstack">
+          <span class="project-type fullstack">Fullstack</span>
+          <div class="project-name">Online Banking Suite</div>
+          <div class="project-company">Fidelity Bank Plc</div>
+          <p class="project-desc">Upgraded and modernised the online banking token system and mobile application, improving security and customer acquisition. Migrated web app to Angular/TypeScript.</p>
+          <div class="project-stack">
+            <span class="project-tech">Angular</span>
+            <span class="project-tech">TypeScript</span>
+            <span class="project-tech">Mobile</span>
+            <span class="project-tech">REST APIs</span>
+          </div>
+        </div>
+
+        <div class="project-card fade-in" data-category="web">
+          <span class="project-type web">Web App</span>
+          <div class="project-name">API-driven Web Applications</div>
+          <div class="project-company">Software Business Solution Consulting</div>
+          <p class="project-desc">Converted UI designs to working screens, integrated APIs, and built dynamic data-driven web applications tailored to client specifications.</p>
+          <div class="project-stack">
+            <span class="project-tech">React</span>
+            <span class="project-tech">JavaScript</span>
+            <span class="project-tech">REST APIs</span>
+            <span class="project-tech">CSS</span>
+          </div>
+        </div>
+
+        <!-- Real shipped projects -->
+
+        <div class="project-card fade-in" data-category="mobile">
+          <span class="project-type mobile">Mobile</span>
+          <div class="project-name">truQ Users App</div>
+          <div class="project-company">truQ · Logistics Platform</div>
+          <p class="project-desc">Consumer-facing logistics mobile app enabling users to book and track deliveries in real time across Nigeria.</p>
+          <div class="project-stack">
+            <span class="project-tech">Flutter</span>
+            <span class="project-tech">Dart</span>
+          </div>
+          <a href="https://play.google.com/store/apps/details?id=com.mytruq.app" target="_blank" rel="noopener" class="project-link">View on Play Store ↗</a>
+        </div>
+
+        <div class="project-card fade-in" data-category="mobile">
+          <span class="project-type mobile">Mobile</span>
+          <div class="project-name">truQ Riders App</div>
+          <div class="project-company">truQ · Logistics Platform</div>
+          <p class="project-desc">Driver-facing logistics app for riders to receive, manage and fulfil delivery jobs with real-time navigation and earnings tracking.</p>
+          <div class="project-stack">
+            <span class="project-tech">Flutter</span>
+            <span class="project-tech">Dart</span>
+          </div>
+          <a href="https://play.google.com/store/apps/details?id=com.mytruq.driver" target="_blank" rel="noopener" class="project-link">View on Play Store ↗</a>
+        </div>
+
+        <div class="project-card fade-in" data-category="web">
+          <span class="project-type web">Web App</span>
+          <div class="project-name">truQ Web App</div>
+          <div class="project-company">truQ · Logistics Platform</div>
+          <p class="project-desc">Business dashboard for logistics management — booking, tracking, fleet management and reporting for enterprise clients.</p>
+          <div class="project-stack">
+            <span class="project-tech">React</span>
+            <span class="project-tech">TypeScript</span>
+            <span class="project-tech">REST APIs</span>
+          </div>
+          <a href="https://app.mytruq.com/auth/login" target="_blank" rel="noopener" class="project-link">View live ↗</a>
+        </div>
+
+        <div class="project-card fade-in" data-category="web">
+          <span class="project-type web">Web App</span>
+          <div class="project-name">Fidelity SME Account Opening</div>
+          <div class="project-company">Fidelity Bank Plc</div>
+          <p class="project-desc">Fully digital SME account opening portal — end-to-end onboarding for small businesses with document upload, verification, and submission flows.</p>
+          <div class="project-stack">
+            <span class="project-tech">Angular</span>
+            <span class="project-tech">TypeScript</span>
+            <span class="project-tech">REST APIs</span>
+          </div>
+          <a href="https://digital.fidelitybank.ng/accountOpening/#/" target="_blank" rel="noopener" class="project-link">View live ↗</a>
+        </div>
+
+        <div class="project-card fade-in" data-category="web">
+          <span class="project-type web">Web App</span>
+          <div class="project-name">Fidelity Vendor Registration</div>
+          <div class="project-company">Fidelity Bank Plc</div>
+          <p class="project-desc">Digital vendor onboarding portal for Fidelity Bank suppliers — streamlining registration, documentation and compliance workflows.</p>
+          <div class="project-stack">
+            <span class="project-tech">Angular</span>
+            <span class="project-tech">TypeScript</span>
+            <span class="project-tech">REST APIs</span>
+          </div>
+          <a href="https://digital.fidelitybank.ng/VendorRegistration" target="_blank" rel="noopener" class="project-link">View live ↗</a>
+        </div>
+
+        <div class="project-card fade-in" data-category="web">
+          <span class="project-type web">Web App</span>
+          <div class="project-name">Rocket Global</div>
+          <div class="project-company">Rocket Global</div>
+          <p class="project-desc">Global fintech platform with a modern web presence and user-facing application for financial services.</p>
+          <div class="project-stack">
+            <span class="project-tech">React</span>
+            <span class="project-tech">JavaScript</span>
+            <span class="project-tech">CSS</span>
+          </div>
+          <a href="https://rocketglobal.io/" target="_blank" rel="noopener" class="project-link">View live ↗</a>
+        </div>
+
+        <div class="project-card fade-in" data-category="mobile">
+          <span class="project-type mobile">Mobile</span>
+          <div class="project-name">Fidelity Bank Mobile App</div>
+          <div class="project-company">Fidelity Bank Plc</div>
+          <p class="project-desc">Contributed to the Fidelity Bank mobile banking application — improving security, performance, and customer acquisition on Android.</p>
+          <div class="project-stack">
+            <span class="project-tech">Mobile</span>
+            <span class="project-tech">Angular</span>
+            <span class="project-tech">TypeScript</span>
+          </div>
+          <a href="https://play.google.com/store/apps/details?id=com.interswitchng.www." target="_blank" rel="noopener" class="project-link">View on Play Store ↗</a>
+        </div>
+
+        <div class="project-card fade-in" data-category="web">
+          <span class="project-type web">Web App</span>
+          <div class="project-name">Clevermoni Business Web</div>
+          <div class="project-company">Clever Digital · CleverAfrica</div>
+          <p class="project-desc">Business banking and payments dashboard — account management, transfers, and financial analytics for SMEs across Africa.</p>
+          <div class="project-stack">
+            <span class="project-tech">React</span>
+            <span class="project-tech">TypeScript</span>
+            <span class="project-tech">REST APIs</span>
+          </div>
+          <a href="https://business.cleverafrica.com/" target="_blank" rel="noopener" class="project-link">View live ↗</a>
+        </div>
+
+        <div class="project-card fade-in" data-category="mobile">
+          <span class="project-type mobile">Mobile</span>
+          <div class="project-name">Clevermoni Mobile App</div>
+          <div class="project-company">Clever Digital · CleverAfrica</div>
+          <p class="project-desc">Consumer mobile banking app enabling cardless transactions, POS payments, and personal finance management for everyday users.</p>
+          <div class="project-stack">
+            <span class="project-tech">Flutter</span>
+            <span class="project-tech">Dart</span>
+            <span class="project-tech">3rd-party SDKs</span>
+          </div>
+          <a href="https://play.google.com/store/apps/details?id=com.clever.clevermoni" target="_blank" rel="noopener" class="project-link">View on Play Store ↗</a>
+        </div>
+
+        <div class="project-card fade-in" data-category="web">
+          <span class="project-type web">Web App</span>
+          <div class="project-name">Fidelity Online Banking</div>
+          <div class="project-company">Fidelity Bank Plc</div>
+          <p class="project-desc">Maintained and enhanced the Fidelity Bank internet banking web application — delivering a secure, scalable and modern UI/UX for millions of customers.</p>
+          <div class="project-stack">
+            <span class="project-tech">Angular</span>
+            <span class="project-tech">TypeScript</span>
+            <span class="project-tech">REST APIs</span>
+          </div>
+          <a href="https://online.fidelitybank.ng/" target="_blank" rel="noopener" class="project-link">View live ↗</a>
+        </div>
+
+        <div class="project-card fade-in" data-category="static">
+          <span class="project-type static">Static Site</span>
+          <div class="project-name">New Works</div>
+          <div class="project-company">Personal / Client</div>
+          <p class="project-desc">A responsive static website built and deployed to Netlify.</p>
+          <div class="project-stack">
+            <span class="project-tech">HTML</span>
+            <span class="project-tech">CSS</span>
+            <span class="project-tech">JavaScript</span>
+          </div>
+          <a href="https://new-works.netlify.app" target="_blank" rel="noopener" class="project-link">View live ↗</a>
+        </div>
+
+        <div class="project-card fade-in" data-category="static">
+          <span class="project-type static">Static Site</span>
+          <div class="project-name">Entrust App</div>
+          <div class="project-company">Personal / Client</div>
+          <p class="project-desc">A responsive static website built and deployed to Netlify.</p>
+          <div class="project-stack">
+            <span class="project-tech">HTML</span>
+            <span class="project-tech">CSS</span>
+            <span class="project-tech">JavaScript</span>
+          </div>
+          <a href="https://entrust-app.netlify.app" target="_blank" rel="noopener" class="project-link">View live ↗</a>
+        </div>
+
+        <div class="project-card fade-in" data-category="static">
+          <span class="project-type static">Static Site</span>
+          <div class="project-name">New Era</div>
+          <div class="project-company">Personal / Client</div>
+          <p class="project-desc">A responsive static website built and deployed to Netlify.</p>
+          <div class="project-stack">
+            <span class="project-tech">HTML</span>
+            <span class="project-tech">CSS</span>
+            <span class="project-tech">JavaScript</span>
+          </div>
+          <a href="https://new-era-app.netlify.app" target="_blank" rel="noopener" class="project-link">View live ↗</a>
+        </div>
+
+        <div class="project-card fade-in" data-category="static">
+          <span class="project-type static">Static Site</span>
+          <div class="project-name">Payfixy</div>
+          <div class="project-company">Personal / Client</div>
+          <p class="project-desc">A responsive payment-focused static website built and deployed to Netlify.</p>
+          <div class="project-stack">
+            <span class="project-tech">HTML</span>
+            <span class="project-tech">CSS</span>
+            <span class="project-tech">JavaScript</span>
+          </div>
+          <a href="https://payfixy.netlify.app" target="_blank" rel="noopener" class="project-link">View live ↗</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="container">
+      <p class="section-label fade-in">Where I've worked</p>
+      <h2 class="section-title fade-in">Experience</h2>
+      <div class="timeline">
+
+        <div class="exp-card fade-in">
+          <div class="exp-header">
+            <span class="exp-role">Senior Software Engineer</span>
+            <span class="exp-period">Oct 2023 — Present</span>
+          </div>
+          <div class="exp-company">SystemSpecs · Remita Payment Service Limited</div>
+          <ul class="exp-bullets">
+            <li>Lead development of the Remita Connect application, enabling merchant onboarding and integration with bill payments, vending, and payment gateway solutions.</li>
+            <li>Designed and optimised responsive web applications, enhancing performance through caching, script minification, and modern front-end technologies.</li>
+            <li>Built scalable APIs using Java and JavaScript, ensuring smooth communication between system components.</li>
+          </ul>
+        </div>
+
+        <div class="exp-card fade-in">
+          <div class="exp-header">
+            <span class="exp-role">Frontend Engineer</span>
+            <span class="exp-period">Feb 2023 — Oct 2023</span>
+          </div>
+          <div class="exp-company">Software Business Solution Consulting · Contract</div>
+          <ul class="exp-bullets">
+            <li>Led UI screen conversion, API integration, and modification of existing web applications.</li>
+            <li>Developed dynamic API-driven web applications with visually appealing interfaces tailored to client specifications.</li>
+          </ul>
+        </div>
+
+        <div class="exp-card fade-in">
+          <div class="exp-header">
+            <span class="exp-role">Mobile & Web Application Developer</span>
+            <span class="exp-period">Jul 2021 — Jul 2023</span>
+          </div>
+          <div class="exp-company">Clever Digital Limited · Contract</div>
+          <ul class="exp-bullets">
+            <li>Designed and maintained a business mobile application in Flutter, integrating third-party SDKs for cardless and POS transactions.</li>
+            <li>Built the Capitol and Aggregator dashboards in React, enabling real-time insights and seamless user management.</li>
+            <li>Drove performance optimisation and security enhancements across all products.</li>
+          </ul>
+        </div>
+
+        <div class="exp-card fade-in">
+          <div class="exp-header">
+            <span class="exp-role">Fullstack Software Engineer → Senior</span>
+            <span class="exp-period">Mar 2021 — Jan 2023</span>
+          </div>
+          <div class="exp-company">Seamfix Limited, Lagos</div>
+          <ul class="exp-bullets">
+            <li>Built a Transcript Processing application for seamless academic certificate workflows across institutions.</li>
+            <li>Led design and implementation of scalable, high-performance web applications; mentored junior developers.</li>
+            <li>Promoted to Senior Software Engineer, managing a team of four.</li>
+          </ul>
+        </div>
+
+        <div class="exp-card fade-in">
+          <div class="exp-header">
+            <span class="exp-role">Frontend / Mobile Developer</span>
+            <span class="exp-period">Aug 2019 — Feb 2021</span>
+          </div>
+          <div class="exp-company">Fidelity Bank Plc</div>
+          <ul class="exp-bullets">
+            <li>Upgraded the Online Banking Token and Mobile Application, improving security and customer acquisition.</li>
+            <li>Migrated the Online Banking Web App to Angular/TypeScript for better maintainability and modern UX.</li>
+            <li>Built scalable, reusable frontend components for in-house banking applications.</li>
+          </ul>
+        </div>
+
+        <div class="exp-card fade-in">
+          <div class="exp-header">
+            <span class="exp-role">Frontend Developer</span>
+            <span class="exp-period">Mar 2019 — Jul 2019</span>
+          </div>
+          <div class="exp-company">Practikus Consilia, Lagos</div>
+          <ul class="exp-bullets">
+            <li>Designed and maintained responsive web applications ensuring cross-platform compatibility.</li>
+            <li>Created user-centric interfaces aligned with business objectives to enhance engagement.</li>
+          </ul>
+        </div>
+
+        <div class="exp-card fade-in">
+          <div class="exp-header">
+            <span class="exp-role">Software Development Intern</span>
+            <span class="exp-period">Jun 2018 — Feb 2019</span>
+          </div>
+          <div class="exp-company">Zinox Technologies, Lagos</div>
+          <ul class="exp-bullets">
+            <li>Built cross-platform mobile applications using NativeScript and responsive web apps with HTML/CSS/Bootstrap.</li>
+            <li>Gained hands-on experience in Python and Java developing mini-games and exploring best practices.</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="container">
+      <p class="section-label fade-in">What I work with</p>
+      <h2 class="section-title fade-in">Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-group fade-in">
+          <div class="skill-group-label">Languages</div>
+          <div class="skill-tags">
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">TypeScript</span>
+            <span class="skill-tag">Dart</span>
+            <span class="skill-tag">Java</span>
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">C#</span>
+          </div>
+        </div>
+        <div class="skill-group fade-in">
+          <div class="skill-group-label">Mobile</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Flutter</span>
+            <span class="skill-tag">Ionic Angular</span>
+            <span class="skill-tag">NativeScript</span>
+          </div>
+        </div>
+        <div class="skill-group fade-in">
+          <div class="skill-group-label">Frontend</div>
+          <div class="skill-tags">
+            <span class="skill-tag">React</span>
+            <span class="skill-tag">Next.js</span>
+            <span class="skill-tag">Angular</span>
+            <span class="skill-tag">HTML</span>
+            <span class="skill-tag">CSS</span>
+            <span class="skill-tag">Tailwind</span>
+            <span class="skill-tag">Bootstrap</span>
+          </div>
+        </div>
+        <div class="skill-group fade-in">
+          <div class="skill-group-label">Backend</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Node.js</span>
+            <span class="skill-tag">NestJS</span>
+            <span class="skill-tag">TypeORM</span>
+          </div>
+        </div>
+        <div class="skill-group fade-in">
+          <div class="skill-group-label">Database</div>
+          <div class="skill-tags">
+            <span class="skill-tag">PostgreSQL</span>
+            <span class="skill-tag">MySQL</span>
+          </div>
+        </div>
+        <div class="skill-group fade-in">
+          <div class="skill-group-label">Testing</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Jest</span>
+            <span class="skill-tag">Karma</span>
+            <span class="skill-tag">React Testing Library</span>
+          </div>
+        </div>
+        <div class="skill-group fade-in">
+          <div class="skill-group-label">Tools</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Git</span>
+            <span class="skill-tag">VS Code</span>
+            <span class="skill-tag">Postman</span>
+            <span class="skill-tag">Android Studio</span>
+            <span class="skill-tag">IntelliJ</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-card fade-in">
+        <p class="section-label" style="text-align:center; margin-bottom: 16px;">Let's work together</p>
+        <h2>Get in touch</h2>
+        <p>
+          Open to full-time roles, contracts, and collaborations. 
+          Drop me a message and I'll get back to you.
+        </p>
+        <a href="mailto:odeyemioluwaseun.j@gmail.com" class="btn-primary" id="email-btn" style="display:inline-flex;">
+          odeyemioluwaseun.j@gmail.com
+        </a>
+        <div class="contact-links">
+          <a href="https://github.com/senjonnes" target="_blank" rel="noopener" class="contact-chip" id="github-contact">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            GitHub
+          </a>
+          <a href="https://linkedin.com/in/seun-john" target="_blank" rel="noopener" class="contact-chip" id="linkedin-contact">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            LinkedIn
+          </a>
+          <a href="tel:+2347039347005" class="contact-chip" id="phone-contact">
+            📞 +234 703 934 7005
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>© 2026 Oluwaseun Odeyemi</span>
+    <span>Built with HTML & CSS</span>
+  </footer>
+
+  <script>
+    // Scroll-triggered fade-in
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Nav shadow on scroll
+    const nav = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      nav.style.boxShadow = window.scrollY > 10
+        ? '0 1px 40px rgba(0,0,0,0.4)'
+        : 'none';
+    });
+
+    // Project filter
+    function filterProjects(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.project-card').forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+  </script>
+</body>
+</html>
